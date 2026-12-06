@@ -6,6 +6,8 @@ This repository builds directly on [Quinn Halstead's 4D T/O Lean 4 formalization
 
 **Start with [the definition and main theorem](FiniteAffineJamming.lean).** The public declaration is `FiniteAffineJamming.exists_strictlyJammed_saturated_nonhyperuniform`. The existence proof is nonconstructive. All conclusions refer to the same bi-infinite T/O stacking word.
 
+**Cite v1.0.0:** StevenQinDev (2026), *Finite-region affine jamming in four dimensions*. Zenodo. [10.5281/zenodo.24885400](https://doi.org/10.5281/zenodo.24885400).
+
 ## The boundary convention
 
 Fix any finite set of sphere labels. All centers outside it follow one affine deformation, and each selected center can also move independently. Subtract the common translation. The remaining parameters are a matrix `A` and the displacements of the selected centers relative to the affine image. Nonoverlap is tested on every distinct pair of centers.
@@ -34,12 +36,14 @@ Lean 4.36.0 includes `leanexport` and `nanoda_bin`. With elan and Git available,
 
 ```sh
 lake exe cache get
-lake build FiniteAffineJamming
+lake build --wfail FiniteAffineJamming
 lake env leanexport FiniteAffineJamming -- FiniteAffineJamming.exists_strictlyJammed_saturated_nonhyperuniform > .lake/theorem.ndjson
 lake env nanoda_bin nanoda.json
 ```
 
 Lean 4.36.0 and mathlib v4.36.0 are pinned, together with all transitive dependency revisions. The root module asks Lean for the transitive axioms of the public theorem and checks for precisely `propext`, `Classical.choice`, and `Quot.sound`. CI treats build warnings as failures, audits library declarations against the axiom allowlist, and exports `FiniteAffineJamming.exists_strictlyJammed_saturated_nonhyperuniform` and checks the proof with Nanoda, an independent Lean kernel implementation, allowing only those three axioms to be used.
+
+The [v1.0.0 verification log](https://github.com/StevenQinDev/finite-affine-jamming-lean/actions/runs/47606025521) records the build, axiom audit, and Nanoda check for the archived release.
 
 ## Attribution
 

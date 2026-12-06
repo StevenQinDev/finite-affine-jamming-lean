@@ -9,6 +9,8 @@ authors:
   - name: "StevenQinDev"
 repository-code: "https://github.com/StevenQinDev/finite-affine-jamming-lean"
 version: "1.0.0"
+date-released: "2026-12-06"
+doi: "10.5281/zenodo.24885400"
 license: Apache-2.0
 abstract: >-
   Lean formalization of saturation, finite-region affine jamming, and a
