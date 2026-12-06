@@ -1,0 +1,24 @@
+name: Verify the finite-region theorem
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          build: "true"
+          build-args: "--wfail FiniteAffineJamming"
+          axiom-audit: "true"
+          use-mathlib-cache: "true"
+          test: "false"
+          lint: "false"
+
+      - name: Check the public theorem with Nanoda
+        shell: bash
+        run: |
+          lake env leanexport FiniteAffineJamming -- FiniteAffineJamming.exists_strictlyJammed_saturated_nonhyperuniform > .lake/theorem.ndjson
+          lake env nanoda_bin nanoda.json

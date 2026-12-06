@@ -1,0 +1,28 @@
+# Modified by StevenQinDev from Quinn Halstead's 4D T/O formalization.
+name = "FiniteAffineJamming"
+version = "1.0.0"
+keywords = ["math"]
+defaultTargets = ["FiniteAffineJamming"]
+# This library uses legacy imports. Avoid replaying Mathlib's module-system
+# advisory at every dependent target.
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+linter.unusedVariables = true
+weak.linter.unusedTactic = true
+weak.linter.unreachableTactic = true
+linter.deprecated = true
+linter.unusedSectionVars = true
+linter.unusedSimpArgs = true
+linter.extra.unnecessarySeqFocus = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "FiniteAffineJamming"

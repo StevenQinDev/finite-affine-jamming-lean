@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this software when referencing this Lean formalization, alongside
+  Quinn Halstead's upstream 4D T/O Lean 4 formalization, Dehao Lin (2026), and
+  Torquato & Stillinger (2003).
+title: "Finite-region affine jamming in four dimensions"
+type: software
+authors:
+  - name: "StevenQinDev"
+repository-code: "https://github.com/StevenQinDev/finite-affine-jamming-lean"
+version: "1.0.0"
+license: Apache-2.0
+abstract: >-
+  Lean formalization of saturation, finite-region affine jamming, and a
+  super-volumetric spatial number variance for a fixed four-dimensional T/O stack,
+  extending Quinn Halstead's upstream 4D T/O Lean 4 development under the
+  finite-region affine exterior convention of Dehao Lin (2026).
+keywords:
+  - lean4
+  - mathlib4
+  - sphere packing
+  - hyperuniformity
+  - strict jamming
+  - formal verification
+references:
+  - type: software
+    title: "Lean 4 Formalization of a 4D Counterexample to the 2003 Torquato-Stillinger Jamming-Hyperuniformity Conjecture"
+    authors:
+      - family-names: Halstead
+        given-names: Quinn
+    repository-code: "https://github.com/QuinnHalstead/torquato-stillinger-2003-lean4"
+    commit: "07c4a36fdb4fcfc13527dd6cb983ed79999d855e"
+    version: "0.1.0"
+    date-released: "2026-11-28"
+    license: Apache-2.0
+  - type: article
+    title: "Local density fluctuations, hyperuniformity, and order metrics"
+    authors:
+      - family-names: Torquato
+        given-names: Salvatore
+      - family-names: Stillinger
+        given-names: Frank H.
+    journal: "Physical Review E"
+    volume: 68
+    start: "041113"
+    year: 2003
+    doi: "10.1103/PhysRevE.68.041113"
+  - type: generic
+    title: "Strict jamming without hyperuniformity: complete sphere crystals and hard-sphere ensembles"
+    authors:
+      - family-names: Lin
+        given-names: Dehao
+    version: "2.0.0"
+    date-released: "2026-12-02"
+    year: 2026
+    doi: "10.5281/zenodo.24739927"
